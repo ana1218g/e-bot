@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import { Client, Events, GatewayIntentBits } from 'discord.js';
 import { setMotd } from './motd.js';
-import * as ping from './commands/ping.js';
+import { commands } from './commands/index.js';
 
 const client = new Client({ intents: [GatewayIntentBits.Guilds] });
 
@@ -12,7 +12,13 @@ client.once(Events.ClientReady, (d) => {
 
 client.on(Events.InteractionCreate, async (interaction) => {
   if (!interaction.isChatInputCommand()) return;
-  if (interaction.commandName === 'ping') await ping.execute(interaction);
+  const command = commands.find((c) => c.data.name === interaction.commandName);
+  if (!command) return;
+  try {
+    await command.execute(interaction);
+  } catch (error) {
+    console.error(error);
+  }
 });
 
 client.login(process.env.DISCORD_TOKEN);

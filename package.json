@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node src/index.js",
     "deploy": "node src/deploy.js",
-    "deprun": "node src/deploy.js && node src/index.js"
+    "deprun": "node src/deploy.js && node src/index.js",
+    "exorcism": "node src/clear-global.js"
   },
   "keywords": [],
   "author": "",

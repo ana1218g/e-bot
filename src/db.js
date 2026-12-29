@@ -2,16 +2,17 @@ import mariadb from 'mariadb';
 
 let pool; // 使うときに初めて作る（deploy.jsが接続しないように）
 
-export function query(sql, params) {
-  pool ??= mariadb.createPool({
+const getPool = () =>
+  (pool ??= mariadb.createPool({
     socketPath: '/run/mysqld/mysqld.sock',
     user: 'bot',
     password: process.env.DB_PASSWORD,
     database: 'ebot',
     connectionLimit: 3,
-  });
-  return pool.query(sql, params);
-}
+  }));
+
+export const query = (sql, params) => getPool().query(sql, params);
+export const batch = (sql, rows) => getPool().batch(sql, rows);
 
 export const initDb = () => query(`
   CREATE TABLE IF NOT EXISTS vp_alerts (

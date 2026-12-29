@@ -1,6 +1,7 @@
 import { SlashCommandBuilder } from 'discord.js';
 import { getOnline, getPlayers } from '../api.js';
 import { paginate, playerList, pager, error } from '../ui.js';
+import { getPremium, mark } from '../premium.js';
 
 export const data = new SlashCommandBuilder()
   .setName('online')
@@ -30,8 +31,9 @@ export async function execute(interaction) {
         { uuid: true, town: true, nation: true },
       );
       const byId = new Map(details.map((d) => [d.uuid, d]));
+      const premium = await getPremium();
       const rows = items.map((x) => ({
-        name: x.name,
+        name: mark(premium, x.uuid) + x.name,
         nation: byId.get(x.uuid)?.nation?.name ?? '-',
         town: byId.get(x.uuid)?.town?.name ?? '-',
       }));

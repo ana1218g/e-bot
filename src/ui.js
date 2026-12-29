@@ -92,6 +92,13 @@ export async function pager(interaction, render, page = 1) {
   collector.on('end', () => interaction.editReply({ components: [] }).catch(() => {}));
 }
 
+export function bar(ratio, width = 20) {
+  const units = Math.floor(Math.min(Math.max(ratio, 0), 1) * width * 2); // 半マス単位
+  const full = Math.floor(units / 2);
+  const half = units % 2;
+  return '\u28FF'.repeat(full) + '\u2847'.repeat(half) + '\u2800'.repeat(width - full - half);
+}
+
 export function error(message) {
   const e = embed('エラー', message);
   e.embeds[0].setColor(0xe74c3c);

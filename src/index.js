@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import { Client, Events, GatewayIntentBits } from 'discord.js';
 import { setMotd } from './motd.js';
+import { startAlerts } from './alerts.js';
 import { commands } from './commands/index.js';
 
 const client = new Client({ intents: [GatewayIntentBits.Guilds] });
@@ -8,6 +9,7 @@ const client = new Client({ intents: [GatewayIntentBits.Guilds] });
 client.once(Events.ClientReady, (d) => {
   console.log(`Logged in as ${d.user.tag}`);
   setMotd(d);
+  startAlerts(d);
 });
 
 client.on(Events.InteractionCreate, async (interaction) => {
